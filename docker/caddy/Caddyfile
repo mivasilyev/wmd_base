@@ -1,0 +1,26 @@
+:80 {
+    # Serve static files
+    handle_path /static/* {
+        root * /var/www/django/static
+        file_server {
+            precompressed br gzip
+        }
+    }
+
+    # Serve media files
+    handle_path /media/* {
+        root * /var/www/django/media
+        file_server
+    }
+
+    # Serve Django app
+    handle {
+        reverse_proxy web:8000
+    }
+
+    encode gzip
+
+    log {
+        output stdout
+    }
+}
